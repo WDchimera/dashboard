@@ -1,0 +1,100 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #333350;
+}
+
+/* HEADER */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #212669;
+  padding: 10px 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.logo { font-weight: bold; color: #007bff; }
+.search input {
+  padding: 6px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+.header-icons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.menu-btn { display: none; font-size: 24px; cursor: pointer; }
+
+/* SIDEBAR */
+.sidebar {
+  width: 220px;
+  background: #231e47;
+  color: #fff;
+  position: fixed;
+  top: 60px;
+  bottom: 0;
+  left: 0;
+  padding: 20px 10px;
+  transition: transform 0.3s ease;
+}
+.sidebar.collapsed { transform: translateX(-100%); }
+.sidebar ul { list-style: none; padding: 0; }
+.sidebar ul li { margin: 15px 0; }
+.sidebar ul li a { color: #fff; text-decoration: none; }
+
+/* MAIN */
+main {
+  margin-left: 240px;
+  padding: 20px;
+  transition: margin-left 0.3s ease;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.card {
+  background: #3c3d96;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  text-align: center;
+}
+.card h2 { margin: 10px 0; }
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: #3c3d96;
+  border-radius: 12px;
+  overflow: hidden;
+}
+table thead { background: #007bff; color: white; }
+table th, table td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #000000;
+}
+.status-activo { color: green; font-weight: bold; }
+.status-inactivo { color: red; font-weight: bold; }
+.positivo { color: green; }
+.negativo { color: red; }
+
+/* RESPONSIVE */
+@media (max-width: 1023px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  main { margin-left: 60px; }
+}
+@media (max-width: 767px) {
+  .menu-btn { display: block; }
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.show { transform: translateX(0); }
+  main { margin-left: 0; }
+  .stats-grid { grid-template-columns: 1fr; }
+}
